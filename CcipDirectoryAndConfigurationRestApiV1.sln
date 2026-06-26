@@ -1,0 +1,21 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 15
+VisualStudioVersion = 15.0.26430.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CcipDirectoryAndConfigurationRestApiV1.Standard", "CcipDirectoryAndConfigurationRestApiV1.Standard/CcipDirectoryAndConfigurationRestApiV1.Standard.csproj", "{802a09ce-5892-4812-9572-ac7ff1c10218}"
+EndProject
+Global
+    GlobalSection(SolutionConfigurationPlatforms) = preSolution
+        Debug|Any CPU = Debug|Any CPU
+        Release|Any CPU = Release|Any CPU
+    EndGlobalSection
+    GlobalSection(ProjectConfigurationPlatforms) = postSolution
+        {802a09ce-5892-4812-9572-ac7ff1c10218}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {802a09ce-5892-4812-9572-ac7ff1c10218}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {802a09ce-5892-4812-9572-ac7ff1c10218}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {802a09ce-5892-4812-9572-ac7ff1c10218}.Release|Any CPU.Build.0 = Release|Any CPU
+    EndGlobalSection
+    GlobalSection(SolutionProperties) = preSolution
+        HideSolutionNode = FALSE
+    EndGlobalSection
+EndGlobal

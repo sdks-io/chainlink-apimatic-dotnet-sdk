@@ -1,80 +1,52 @@
 
-# Getting Started with Swagger Petstore - OpenAPI 3.0
+# Getting Started with CCIP directory and configuration REST API (v1)
 
 ## Introduction
 
-This is a sample Pet Store Server based on the OpenAPI 3.0 specification.  You can find out more about
-Swagger at [https://swagger.io](https://swagger.io). In the third iteration of the pet store, we've switched to the design first approach!
-You can now help us improve the API whether it's by making changes to the definition itself or to the code.
-That way, with time, we can improve the API in general, and expose some of the new features in OAS3.
+**Deprecation:** This CCIP Directory and configuration REST API (v1), including `/api/ccip/v1/*` on docs.chain.link, is **planned for deprecation soon**. Timelines and migration guidance will be published in the [CCIP Tools documentation](https://docs.chain.link/ccip/tools/). For new integrations, prefer the [CCIP Tools REST API (v2)](https://docs.chain.link/ccip/tools/api/) where it meets your needs.
 
-Some useful links:
+REST API for CCIP supported chains, tokens, lanes, and related configuration on docs.chain.link. This is distinct from the CCIP Tools REST API (v2), which covers messages, lane latency, intents, and related tooling (https://docs.chain.link/ccip/tools/api/). For on-chain Solidity, Move, SVM, and TON interfaces, see https://docs.chain.link/ccip/api-reference.
 
-- [The Pet Store repository](https://github.com/swagger-api/swagger-petstore)
-- [The source API definition for the Pet Store](https://github.com/swagger-api/swagger-petstore/blob/master/src/main/resources/openapi.yaml)
-
-Find out more about Swagger: [https://swagger.io](https://swagger.io)
+To get started quickly, you can download our [Postman Collection](/api/ccip/v1/postman-collection.json) which includes all endpoints and example requests.
 
 ## Install the Package
 
 If you are building with .NET CLI tools then you can also use the following command:
 
 ```bash
-dotnet add package ChainlinkApimaticSDK --version 0.0.1
+dotnet add package ChainlinkApimaticSDK --version 0.0.2
 ```
 
 You can also view the package at:
-https://www.nuget.org/packages/ChainlinkApimaticSDK/0.0.1
+https://www.nuget.org/packages/ChainlinkApimaticSDK/0.0.2
 
 ## Initialize the API Client
 
-**_Note:_** Documentation for the client can be found [here.](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.1/doc/client.md)
+**_Note:_** Documentation for the client can be found [here.](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.2/doc/client.md)
 
 The following parameters are configurable for the API Client:
 
 | Parameter | Type | Description |
 |  --- | --- | --- |
-| Environment | [`Environment`](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.1/README.md#environments) | The API environment. <br> **Default: `Environment.Production`** |
+| Environment | [`Environment`](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.2/README.md#environments) | The API environment. <br> **Default: `Environment.Production`** |
 | Timeout | `TimeSpan` | Http client timeout.<br>*Default*: `TimeSpan.FromSeconds(30)` |
-| HttpClientConfiguration | [`Action<HttpClientConfiguration.Builder>`](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.1/doc/http-client-configuration-builder.md) | Action delegate that configures the HTTP client by using the HttpClientConfiguration.Builder for customizing API call settings.<br>*Default*: `new HttpClient()` |
-| LogBuilder | [`LogBuilder`](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.1/doc/log-builder.md) | Represents the logging configuration builder for API calls |
-| PetstoreAuthCredentials | [`PetstoreAuthCredentials`](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.1/doc/auth/oauth-2-implicit-grant.md) | The Credentials Setter for OAuth 2 Implicit Grant |
-| ApiKeyCredentials | [`ApiKeyCredentials`](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.1/doc/auth/custom-header-signature.md) | The Credentials Setter for Custom Header Signature |
+| HttpClientConfiguration | [`Action<HttpClientConfiguration.Builder>`](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.2/doc/http-client-configuration-builder.md) | Action delegate that configures the HTTP client by using the HttpClientConfiguration.Builder for customizing API call settings.<br>*Default*: `new HttpClient()` |
+| LogBuilder | [`LogBuilder`](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.2/doc/log-builder.md) | Represents the logging configuration builder for API calls |
 
 The API client can be initialized as follows:
 
 ### Code-Based Initialization
 
 ```csharp
+using CcipDirectoryAndConfigurationRestApiV1.Standard;
 using Microsoft.Extensions.Logging;
-using SwaggerPetstoreOpenApi30.Standard;
-using SwaggerPetstoreOpenApi30.Standard.Authentication;
-using SwaggerPetstoreOpenApi30.Standard.Models;
-using System.Collections.Generic;
 
 namespace ConsoleApp;
 
-SwaggerPetstoreOpenApi30Client client = new SwaggerPetstoreOpenApi30Client.Builder()
-    .PetstoreAuthCredentials(
-        new PetstoreAuthModel.Builder(
-            "OAuthClientId",
-            "OAuthRedirectUri"
-        )
-        .OauthScopes(
-            new List<OauthScopePetstoreAuth>
-            {
-                OauthScopePetstoreAuth.Writepets,
-                OauthScopePetstoreAuth.Readpets,
-            })
-        .Build())
-    .ApiKeyCredentials(
-        new ApiKeyModel.Builder(
-            "api_key"
-        )
-        .Build())
+CcipDirectoryAndConfigurationRestApiV1Client client = new CcipDirectoryAndConfigurationRestApiV1Client.Builder()
     .HttpClientConfig(httpClientConfig =>
         httpClientConfig.Timeout(TimeSpan.FromSeconds(100)))
-    .Environment(SwaggerPetstoreOpenApi30.Standard.Environment.Production)
+    .Environment(CcipDirectoryAndConfigurationRestApiV1.Standard.Environment.Production)
     .LoggingConfig(config => config
         .LogLevel(LogLevel.Information)
         .RequestConfig(reqConfig => reqConfig.Body(true))
@@ -86,7 +58,7 @@ SwaggerPetstoreOpenApi30Client client = new SwaggerPetstoreOpenApi30Client.Build
 ### Configuration-Based Initialization
 
 ```csharp
-using SwaggerPetstoreOpenApi30.Standard;
+using CcipDirectoryAndConfigurationRestApiV1.Standard;
 using Microsoft.Extensions.Configuration;
 
 namespace ConsoleApp;
@@ -98,11 +70,11 @@ var configuration = new ConfigurationBuilder()
     .Build();
 
 // Instantiate your SDK and configure it from IConfiguration
-var client = SwaggerPetstoreOpenApi30Client
-    .FromConfiguration(configuration.GetSection("SwaggerPetstoreOpenApi30"));
+var client = CcipDirectoryAndConfigurationRestApiV1Client
+    .FromConfiguration(configuration.GetSection("CcipDirectoryAndConfigurationRestApiV1"));
 ```
 
-See the [Configuration-Based Initialization](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.1/doc/configuration-based-initialization.md) section for details.
+See the [Configuration-Based Initialization](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.2/doc/configuration-based-initialization.md) section for details.
 
 ## Environments
 
@@ -112,46 +84,40 @@ The SDK can be configured to use a different environment for making API calls. A
 
 | Name | Description |
 |  --- | --- |
-| Production | **Default** |
-
-## Authorization
-
-This API uses the following authentication schemes.
-
-* [`petstore_auth (OAuth 2 Implicit Grant)`](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.1/doc/auth/oauth-2-implicit-grant.md)
-* [`api_key (Custom Header Signature)`](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.1/doc/auth/custom-header-signature.md)
+| Production | **Default** Production server |
+| Environment2 | Development server |
 
 ## List of APIs
 
-* [Pet](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.1/doc/controllers/pet.md)
-* [Store](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.1/doc/controllers/store.md)
-* [User](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.1/doc/controllers/user.md)
+* [Chains](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.2/doc/controllers/chains.md)
+* [Tokens](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.2/doc/controllers/tokens.md)
+* [Lanes](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.2/doc/controllers/lanes.md)
 
 ## SDK Infrastructure
 
 ### Configuration
 
-* [Configuration-Based Initialization](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.1/doc/configuration-based-initialization.md)
-* [HttpClientConfiguration](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.1/doc/http-client-configuration.md)
-* [HttpClientConfigurationBuilder](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.1/doc/http-client-configuration-builder.md)
-* [LogBuilder](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.1/doc/log-builder.md)
-* [LogRequestBuilder](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.1/doc/log-request-builder.md)
-* [LogResponseBuilder](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.1/doc/log-response-builder.md)
-* [ProxyConfigurationBuilder](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.1/doc/proxy-configuration-builder.md)
+* [Configuration-Based Initialization](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.2/doc/configuration-based-initialization.md)
+* [HttpClientConfiguration](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.2/doc/http-client-configuration.md)
+* [HttpClientConfigurationBuilder](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.2/doc/http-client-configuration-builder.md)
+* [LogBuilder](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.2/doc/log-builder.md)
+* [LogRequestBuilder](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.2/doc/log-request-builder.md)
+* [LogResponseBuilder](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.2/doc/log-response-builder.md)
+* [ProxyConfigurationBuilder](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.2/doc/proxy-configuration-builder.md)
 
 ### HTTP
 
-* [HttpCallback](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.1/doc/http-callback.md)
-* [HttpContext](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.1/doc/http-context.md)
-* [HttpRequest](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.1/doc/http-request.md)
-* [HttpResponse](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.1/doc/http-response.md)
-* [HttpStringResponse](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.1/doc/http-string-response.md)
+* [HttpCallback](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.2/doc/http-callback.md)
+* [HttpContext](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.2/doc/http-context.md)
+* [HttpRequest](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.2/doc/http-request.md)
+* [HttpResponse](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.2/doc/http-response.md)
+* [HttpStringResponse](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.2/doc/http-string-response.md)
 
 ### Utilities
 
-* [ApiException](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.1/doc/api-exception.md)
-* [ApiResponse](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.1/doc/api-response.md)
-* [ApiHelper](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.1/doc/api-helper.md)
-* [CustomDateTimeConverter](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.1/doc/custom-date-time-converter.md)
-* [UnixDateTimeConverter](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.1/doc/unix-date-time-converter.md)
+* [ApiException](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.2/doc/api-exception.md)
+* [ApiResponse](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.2/doc/api-response.md)
+* [ApiHelper](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.2/doc/api-helper.md)
+* [CustomDateTimeConverter](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.2/doc/custom-date-time-converter.md)
+* [UnixDateTimeConverter](https://www.github.com/sdks-io/chainlink-apimatic-dotnet-sdk/tree/0.0.2/doc/unix-date-time-converter.md)
 

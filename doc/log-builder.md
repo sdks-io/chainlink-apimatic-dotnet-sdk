@@ -21,14 +21,14 @@ To use a custom logger, you can provide any implementation of Microsoft.Extensio
 
 ```csharp
 using Microsoft.Extensions.Logging;
-using SwaggerPetstoreOpenApi30.Standard;
+using CcipDirectoryAndConfigurationRestApiV1.Standard;
 
 namespace ConsoleApp;
 
 var factory = LoggerFactory.Create(builder => { builder.AddConsole(); });
-var logger = factory.CreateLogger<SwaggerPetstoreOpenApi30Client>();
+var logger = factory.CreateLogger<CcipDirectoryAndConfigurationRestApiV1Client>();
 
-var client = new SwaggerPetstoreOpenApi30Client.Builder()
+var client = new CcipDirectoryAndConfigurationRestApiV1Client.Builder()
     .LoggingConfig(config => config
         .Logger(logger)
         .LogLevel(LogLevel.Information)
